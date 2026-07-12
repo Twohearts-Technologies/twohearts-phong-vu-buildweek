@@ -1,0 +1,127 @@
+import type { DemoContent, TagTone } from "../../types/content";
+
+interface DemoVideoProps {
+  content: DemoContent;
+  brandColor: string;
+}
+
+function toneColor(tone: TagTone, brandColor: string): string {
+  if (tone === "red") return brandColor;
+  if (tone === "ink") return "var(--th-ink)";
+  return "var(--th-teal-dark)";
+}
+
+function badgeColor(tone: TagTone, brandColor: string): string {
+  if (tone === "red") return brandColor;
+  if (tone === "ink") return "var(--th-ink)";
+  return "var(--th-teal)";
+}
+
+export function DemoVideo({ content, brandColor }: DemoVideoProps) {
+  return (
+    <section id="demo" style={{ padding: "72px 0" }}>
+      <div style={{ maxWidth: 1080, margin: "0 auto", padding: "0 24px" }}>
+        <div
+          style={{
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: ".16em",
+            textTransform: "uppercase",
+            color: "var(--th-teal-dark)",
+            marginBottom: 14,
+          }}
+        >
+          {content.eyebrow}
+        </div>
+        <h2
+          style={{
+            margin: 0,
+            fontFamily: "var(--font-display)",
+            fontWeight: 300,
+            fontSize: "clamp(26px, 3.6vw, 42px)",
+            lineHeight: 1.12,
+            letterSpacing: "-.015em",
+            color: "var(--th-ink)",
+          }}
+        >
+          {content.headline}
+        </h2>
+        <p
+          style={{
+            fontSize: 17,
+            color: "var(--th-ink-2)",
+            maxWidth: 820,
+            margin: "14px 0 0",
+          }}
+        >
+          {content.subheadline}
+        </p>
+
+        <div
+          style={{
+            marginTop: 36,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 16,
+          }}
+        >
+          {content.steps.map((step, i) => (
+            <div
+              key={i}
+              style={{
+                background: "var(--surface-card)",
+                border: "1px solid var(--th-line)",
+                borderRadius: 18,
+                padding: "20px 22px",
+                boxShadow: "var(--shadow-xs)",
+              }}
+            >
+              <div
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: "50%",
+                  background: badgeColor(step.tagTone, brandColor),
+                  color: "#fff",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: 12,
+                }}
+              >
+                {i + 1}
+              </div>
+              <h4 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>
+                {step.title}
+              </h4>
+              <p
+                style={{
+                  fontSize: 13,
+                  color: "var(--th-ink-2)",
+                  margin: "5px 0 0",
+                }}
+              >
+                {step.body}
+              </p>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  letterSpacing: ".12em",
+                  textTransform: "uppercase",
+                  marginTop: 10,
+                  display: "inline-block",
+                  color: toneColor(step.tagTone, brandColor),
+                }}
+              >
+                {step.tag}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
